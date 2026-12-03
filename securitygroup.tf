@@ -1,7 +1,7 @@
 resource "aws_security_group" "saturday_ha_sg" {
   name        = "saturday-ha-sg"
   description = "security group for ha"
-  vpc_id      = "vpc-03216bc041c0f9162"
+  vpc_id      = var.vpc_id
 
 }
 

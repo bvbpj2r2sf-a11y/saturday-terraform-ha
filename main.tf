@@ -37,12 +37,14 @@ iam_instance_profile {
   }
 }
 
+
 resource "aws_autoscaling_group" "saturday_app_asg" {
   name                      = "saturday-app-asg"
   max_size                  = 6
   min_size                  = 3
   desired_capacity          = 3
   vpc_zone_identifier       = var.subnet_ids
+  target_group_arns = [aws_lb_target_group.saturday_tg.arn]
 
   launch_template {
     id      = aws_launch_template.saturday_app_ha.id

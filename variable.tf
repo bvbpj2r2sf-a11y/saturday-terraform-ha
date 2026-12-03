@@ -29,3 +29,9 @@ variable "subnet_ids" {
     
   
 }
+
+variable "vpc_id" {
+  type = string
+  description = "vpc id"
+  default = "vpc-03216bc041c0f9162"
+}
